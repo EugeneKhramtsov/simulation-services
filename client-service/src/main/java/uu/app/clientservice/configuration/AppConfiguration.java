@@ -11,7 +11,7 @@ import uu.app.clientservice.properties.ConnectionProperties;
 @Configuration
 @Import(ExecutorConfiguration.class)
 @EnableAutoConfiguration
-@EnableConfigurationProperties(ConnectionProperties.class)
+@EnableConfigurationProperties({ConnectionProperties.class})
 public class AppConfiguration {
 
     @Bean

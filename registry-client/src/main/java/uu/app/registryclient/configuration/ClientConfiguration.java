@@ -5,6 +5,8 @@ import org.springframework.boot.autoconfigure.condition.ConditionalOnBooleanProp
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.ComponentScan;
+import org.springframework.http.client.ClientHttpRequestFactory;
+import org.springframework.http.client.SimpleClientHttpRequestFactory;
 import org.springframework.scheduling.annotation.EnableAsync;
 import org.springframework.scheduling.annotation.EnableScheduling;
 import org.springframework.web.client.RestClient;
@@ -27,6 +29,15 @@ public class ClientConfiguration {
 
     @Bean
     public RestClient restClient(RestClient.Builder restClientBuilder) {
-        return restClientBuilder.build();
+        return restClientBuilder
+                .requestFactory(getClientHttpRequestFactory())
+                .build();
+    }
+
+    private ClientHttpRequestFactory getClientHttpRequestFactory() {
+        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
+        factory.setReadTimeout(3000);
+        factory.setConnectTimeout(2000);
+        return factory;
     }
 }

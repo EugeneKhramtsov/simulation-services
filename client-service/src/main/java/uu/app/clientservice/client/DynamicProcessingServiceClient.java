@@ -14,7 +14,7 @@ import uu.app.registryclient.dto.InstanceInfo;
 public class DynamicProcessingServiceClient implements ProcessingServiceClient {
 
     private final ConnectionProperties properties;
-    private final RepositoryServiceClientHelper clientHelper;
+    private final ProcessingServiceClientHelper clientHelper;
     private final RegistryLoadBalancer loadBalancer;
 
     @Override

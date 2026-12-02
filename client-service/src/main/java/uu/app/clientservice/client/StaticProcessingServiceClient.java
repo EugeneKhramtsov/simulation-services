@@ -12,7 +12,7 @@ import uu.app.clientservice.properties.ConnectionProperties;
 public class StaticProcessingServiceClient implements ProcessingServiceClient {
 
     private final ConnectionProperties properties;
-    private final RepositoryServiceClientHelper clientHelper;
+    private final ProcessingServiceClientHelper clientHelper;
 
     @Override
     public DataDto getData(Long id) {

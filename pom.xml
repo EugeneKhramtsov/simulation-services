@@ -21,7 +21,8 @@
 		<module>registry-service</module>
 		<module>repository-service</module>
 		<module>load-balancer</module>
-	</modules>
+        <module>circuit-breaker</module>
+    </modules>
 
 	<properties>
 		<java.version>17</java.version>
@@ -38,6 +39,7 @@
 		<caffeine.version>3.2.4</caffeine.version>
 		<registry-client.version>0.0.1-SNAPSHOT</registry-client.version>
 		<load-balancer.version>0.0.1-SNAPSHOT</load-balancer.version>
+		<circuit-breaker.version>0.0.1-SNAPSHOT</circuit-breaker.version>
 	</properties>
 
 	<dependencyManagement>
@@ -106,6 +108,11 @@
 				<groupId>uu.app</groupId>
 				<artifactId>load-balancer</artifactId>
 				<version>${load-balancer.version}</version>
+			</dependency>
+			<dependency>
+				<groupId>uu.app</groupId>
+				<artifactId>circuit-breaker</artifactId>
+				<version>${circuit-breaker.version}</version>
 			</dependency>
 
 			<dependency>

@@ -35,6 +35,10 @@
 			<groupId>uu.app</groupId>
 			<artifactId>load-balancer</artifactId>
 		</dependency>
+		<dependency>
+			<groupId>uu.app</groupId>
+			<artifactId>circuit-breaker</artifactId>
+		</dependency>
 
 		<dependency>
 			<groupId>org.projectlombok</groupId>
