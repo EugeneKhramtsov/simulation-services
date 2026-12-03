@@ -42,11 +42,22 @@ service:
   connection:
     repository-service:
       name: repository-service
-      host: localhost
-      port: 8181
+      instances:
+        - host: localhost
+          port: 9141
+        - host: localhost
+          port: 9142
   ip-address:
 
 registry-service:
   url: "http://localhost:9111"
   discovery:
     enabled: true
+
+circuit-breaker:
+  enabled: true
+  waitDurationInOpenStateMs: 10000
+  errorThresholdCount: 5
+
+load-balancer:
+  retry-count: 3

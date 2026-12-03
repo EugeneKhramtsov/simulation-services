@@ -20,6 +20,10 @@ public class SimulationService {
         }
     }
 
+    public void makeSingleRequest() {
+        clientSimulator.makeSingleRequest();
+    }
+
     public void stopSimulation() {
         clientSimulator.stopSimulation();
     }

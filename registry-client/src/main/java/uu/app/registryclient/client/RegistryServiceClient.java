@@ -2,7 +2,9 @@ package uu.app.registryclient.client;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
+import org.springframework.beans.factory.BeanFactory;
 import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.core.env.ConfigurableEnvironment;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
 import org.springframework.web.client.RestClient;
@@ -21,6 +23,8 @@ public class RegistryServiceClient {
     public static final String REGISTRY_APPS = "/registry/apps";
     private final RegistryServiceProperties properties;
     private final RestClient restClient;
+    private final BeanFactory factory;
+    private final ConfigurableEnvironment myEnv;
 
     public void register(InstanceInfo info) {
         URI uri = URI.create(properties.getUrl());

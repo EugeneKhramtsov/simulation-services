@@ -22,6 +22,11 @@ public class SimulationController {
         service.startSimulation(parameters);
     }
 
+    @PostMapping("single")
+    public void single() {
+        service.makeSingleRequest();
+    }
+
     @PostMapping("stop")
     public void stop() {
         service.stopSimulation();

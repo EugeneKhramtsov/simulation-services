@@ -42,8 +42,11 @@ service:
   connection:
     processing-service:
       name: processing-service
-      host: localhost
-      port: 9132
+      instances:
+        - host: localhost
+          port: 9131
+        - host: localhost
+          port: 9132
   ip-address:
 
 registry-service:
@@ -55,3 +58,6 @@ circuit-breaker:
   enabled: true
   waitDurationInOpenStateMs: 10000
   errorThresholdCount: 5
+
+load-balancer:
+  retry-count: 3
